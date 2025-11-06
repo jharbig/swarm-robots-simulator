@@ -10,7 +10,7 @@
 ![img.png](img.png)
 
 ## How to participate
-* check out `development` branch
+* check out `main` branch
 * create a folder with your own name
 * do only push changes in this folder
   * exception: folder `test` (see 'How to test' below) and file `demo/manual_execution.py` (see 'How to execute algorithm' below)
