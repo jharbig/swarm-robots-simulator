@@ -9,6 +9,10 @@
 
 ![img.png](img.png)
 
+
+## User Guide
+* A user guide can be found in `User Guide/swarm_simulator.pdf`
+
 ## How to participate
 * check out `main` branch
 * create a folder with your own name
