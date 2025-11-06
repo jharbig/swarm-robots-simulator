@@ -156,6 +156,3 @@ coordinates = SwarmCoordinates.rectangle_swarm_empty_middle(20,30)
 ```
 
 The coordinates are according to the pattern described above (i.e. a list of tuples).
-
-## User Guide
-* A user guide can be found in folder `User Guide`
