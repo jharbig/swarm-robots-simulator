@@ -1,0 +1,607 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{amsmath}
+\geometry{a4paper, margin=1in}
+
+\title{\textbf{Implementing the Debug Plot for Robot Simulations
+}}
+\author{Rajesh Doddegowda}
+\date{\today} % Sets the date
+
+\begin{document}
+
+\maketitle
+
+
+In the context of robot simulations and visual debugging, a debug plot is a crucial tool that allows developers to visually inspect and analyze the behavior of a robotic system. Debug plots provide a graphical representation of various aspects of the simulation, helping to identify issues, validate algorithms, and understand the dynamics of the robotic system.
+
+The \texttt{Debug} class in our simulator framework is designed to facilitate this visual debugging process by offering different types of debug plots. These plots can display a variety of information, such as the trajectory of a robot, the range of its sensors, or the boundaries of its operational environment. By visualizing this data, users can gain insights into the performance and correctness of the simulation.
+
+
+\section*{Class Structure and Initialization}
+
+
+The \texttt{Debug} class is a specialized class used for visual debugging of robot simulations. It inherits from the \texttt{Compare} class, which is part of a larger simulator framework. The purpose of the \texttt{Debug} class is to provide various debugging plots to assist in the analysis and debugging of robot behavior and simulations.
+
+
+The \texttt{Debug} class inherits from the \texttt{Compare} class. Inheritance is a fundamental object-oriented programming concept where a class (child) inherits attributes and methods from another class (parent). This allows the \texttt{Debug} class to utilize and extend the functionality provided by the \texttt{Compare} class without having to rewrite common functionalities.
+
+The constructor method, \texttt{\_\_init\_\_}, is responsible for initializing a new instance of the \texttt{Debug} class. It sets up the initial state and prepares the instance for use.
+
+\texttt{super().\_\_init\_\_(*args, **kwargs)}: This line calls the constructor of the parent class (\texttt{Compare}) with any positional and keyword arguments that were passed to the \texttt{Debug} class constructor. This ensures that all the initialization steps defined in the \texttt{Compare} class are performed.
+
+After calling the superclass constructor, the \texttt{Debug} class initializes its own instance variables:
+
+\begin{verbatim}
+self.indecies = []
+self.index = []
+self.track = 1
+\end{verbatim}
+
+\begin{itemize}
+    \item \texttt{self.indecies}: This variable is initialized as an empty list. Although the exact purpose is not detailed in the provided code, it is likely used to store a collection of indices related to the debugging process.
+    \item \texttt{self.index}: Another list initialized as empty. This variable might be used to track specific indices or points of interest in the simulation.
+    \item \texttt{self.track}: This variable is initialized to \texttt{1}. It is likely a flag or counter used to track the state or progress of a particular aspect of the debugging process.
+\end{itemize}
+
+\section*{Setting the Debug Plot}
+
+The \texttt{set\_debug\_plot} method in the \texttt{Debug} class is responsible for configuring the debug plot based on the value of the instance variable \texttt{self.debug\_plot}. This method ensures that the appropriate plot type is selected and displayed in the user interface.
+
+The method is defined as follows:
+
+\begin{verbatim}
+def set_debug_plot(self):
+    """
+    Sets the debug plot based on the string value of `self.debug_plot`.
+    """
+    if isinstance(self.debug_plot, str):
+        if self.debug_plot == 'circle plot':
+            self.checkbox_circle_plot.setChecked(True)
+            self.get_debug()
+        if self.debug_plot == 'chain plot':
+            self.checkbox_chain_plot.setChecked(True)
+            self.get_debug()
+        if self.debug_plot == 'viewing range plot':
+            self.checkbox_range_circle.setChecked(True)
+            self.get_debug()
+        if self.debug_plot == 'smallest enclosing circle':
+            self.checkbox_enclosing_circle.setChecked(True)
+            self.get_debug()
+        if self.debug_plot == 'closed chain plot':
+            self.checkboxdebug2.setChecked(True)
+            self.get_debug()
+\end{verbatim}
+
+\subsection*{1. Check for String Type}
+The method first verifies whether \texttt{self.debug\_plot} is a string. This is important because the method relies on string comparisons to determine which debug plot to set. If \texttt{self.debug\_plot} is not a string, the method does nothing.
+
+\begin{verbatim}
+if isinstance(self.debug_plot, str):
+\end{verbatim}
+
+\subsection*{2. Plot Type Handling}
+The method then uses a series of conditional statements to check the value of \texttt{self.debug\_plot}. Depending on the value, it sets the corresponding checkbox to checked and calls the \texttt{get\_debug} method to update the plot.
+
+\subsubsection*{a. Circle Plot}
+If \texttt{self.debug\_plot} is \texttt{'circle plot'}, the method sets the \texttt{checkbox\_circle\_plot} to checked and calls \texttt{get\_debug} to display the circle plot.
+
+\begin{verbatim}
+if self.debug_plot == 'circle plot':
+    self.checkbox_circle_plot.setChecked(True)
+    self.get_debug()
+\end{verbatim}
+
+\subsubsection*{b. Chain Plot}
+If \texttt{self.debug\_plot} is \texttt{'chain plot'}, the method sets the \texttt{checkbox\_chain\_plot} to checked and calls \texttt{get\_debug} to display the chain plot.
+
+\begin{verbatim}
+if self.debug_plot == 'chain plot':
+    self.checkbox_chain_plot.setChecked(True)
+    self.get_debug()
+\end{verbatim}
+
+\subsubsection*{c. Viewing Range Plot}
+If \texttt{self.debug\_plot} is \texttt{'viewing range plot'}, the method sets the \texttt{checkbox\_range\_circle} to checked and calls \texttt{get\_debug} to display the viewing range plot.
+
+\begin{verbatim}
+if self.debug_plot == 'viewing range plot':
+    self.checkbox_range_circle.setChecked(True)
+    self.get_debug()
+\end{verbatim}
+
+\subsubsection*{d. Smallest Enclosing Circle}
+If \texttt{self.debug\_plot} is \texttt{'smallest enclosing circle'}, the method sets the \texttt{checkbox\_enclosing\_circle} to checked and calls \texttt{get\_debug} to display the smallest enclosing circle plot.
+
+\begin{verbatim}
+if self.debug_plot == 'smallest enclosing circle':
+    self.checkbox_enclosing_circle.setChecked(True)
+    self.get_debug()
+\end{verbatim}
+
+\subsubsection*{e. Closed Chain Plot}
+If \texttt{self.debug\_plot} is \texttt{'closed chain plot'}, the method sets the \texttt{checkboxdebug2} to checked and calls \texttt{get\_debug} to display the closed chain plot.
+
+\begin{verbatim}
+if self.debug_plot == 'closed chain plot':
+    self.checkboxdebug2.setChecked(True)
+    self.get_debug()
+\end{verbatim}
+
+\section*{User Interface Initialization}
+
+This method initializes the user interface for selecting available plots in a visual debugging tool.
+
+\subsubsection*{1. Checking Available Plots}
+\begin{itemize}
+    \item \textbf{Condition Check}: The method starts by checking if \texttt{self.vis.available\_plots} is not \texttt{None}. This indicates that there are available plots to be displayed.
+    \item \textbf{Plot Name Formatting}: It replaces underscores with spaces in the plot and stores the formatted names in \texttt{self.available\_plot}. This makes the plot names more user-friendly.
+\end{itemize}
+
+\subsubsection*{2. Creating Checkbox Widget}
+\begin{itemize}
+    \item \textbf{Widget Creation}: A \texttt{QWidget} named \texttt{checkbox\_widget} is created to hold the checkboxes.
+    \item \textbf{Layout Creation}: A vertical box layout (\texttt{QVBoxLayout}) named \texttt{checkbox\_layout} is created to arrange the checkboxes vertically within the \texttt{checkbox\_widget}.
+    \item \textbf{Layout Configuration}: The method sets the contents margins of the layout to zero (optional) and configures the spacing between elements for better visual arrangement.
+\end{itemize}
+
+\subsubsection*{3. Adding Checkboxes}
+\begin{itemize}
+    \item \textbf{Checkbox Creation}: For each plot name in \texttt{self.available\_plot}, a checkbox is created. Each checkbox is named based on the plot it represents.
+    \item \textbf{Checkbox Customization}: Each checkbox is added to the \texttt{checkbox\_layout}, ensuring they are properly arranged within the \texttt{checkbox\_widget}.
+\end{itemize}
+
+\section*{Plotting Logic and Matplotlib Integration}
+
+The \texttt{Debug} class is designed to provide visual debugging for robot simulations. A crucial part of this functionality involves plotting various types of debug information on a canvas integrated within a PyQt5 application. This report details the plotting logic and the integration of Matplotlib with PyQt5.
+
+The actual plotting logic is encapsulated in methods like \texttt{get\_debug}, which is called within \texttt{set\_debug\_plot}. This method involves several steps:
+
+\subsection*{Data Preparation}
+Data preparation involves gathering and processing the necessary data to be plotted. This is often handled in methods like \texttt{get\_debug}, which reset the plot and call various specific plotting methods based on selected checkboxes.
+
+\begin{verbatim}
+def get_debug(self):
+    """
+    Reset the plot and visualize based on the selected checkboxes.
+    """
+    self.reset_plot()
+    self.plot()
+    if self.checkbox_range_circle.isChecked():
+        self.get_range_plot()
+    if self.checkbox_circle_plot.isChecked():
+        self.get_circle_plot()
+    if self.checkboc_Target_plot.isChecked():
+        self.get_target_point_point()
+    if self.checkbox_chain_plot.isChecked():
+        self.get_chain_plot()
+    if self.checkbox_enclosing_circle.isChecked():
+        self.get_smallest_enclosing_circle_plot()
+    if self.checkboxdebug1.isChecked():
+        self.get_target_point_line()
+    if self.checkboxdebug2.isChecked():
+        self.get_closed_chain_plot()
+\end{verbatim}
+
+\subsection*{Plotting with Matplotlib}
+Matplotlib is used for rendering the plots. The \texttt{get\_debug} method and other specific plotting methods (e.g., \texttt{get\_circle\_plot}, \texttt{get\_chain\_plot}) use Matplotlib functions to create the desired plots.
+
+\begin{verbatim}
+def get_chain_plot(self):
+    """
+    Plot the chain of robots.
+    """
+    robot_list = [
+        (r0, r1) for r0, r1 in zip(self.vis.get_data_args(self.
+        vizualizer_picture_number) [0],
+                                   self.vis.get_data_args(self.
+                                   vizualizer_picture_number)[1])
+    ]
+    for r in robot_list:
+        if robot_list.index(r) in [0, len(robot_list) - 1]:
+            left_neighbor = robot_list[(robot_list.index(r) - 1) % 
+            len(robot_list)]
+            right_neighbor = robot_list[(robot_list.index(r) + 1) % 
+            len(robot_list)]
+        else:
+            left_neighbor = robot_list[robot_list.index(r) + 1]
+            right_neighbor = robot_list[robot_list.index(r) - 1]
+        if left_neighbor is not None and right_neighbor is not None:
+            self.canvas.axes.plot([left_neighbor[0], 
+            r[0]], [left_neighbor[1], r[1]], '-', color='blue')
+            self.canvas.axes.plot([r[0], right_neighbor[0]], 
+            [r[1], right_neighbor[1]], '-', color='blue')
+    self.canvas.draw()
+\end{verbatim}
+
+\subsection*{Matplotlib Integration}
+To plot using Matplotlib and display it on a PyQt5 canvas, the following steps are typically involved:
+
+\subsection*{Create a Figure and Axes}
+A Matplotlib figure and axes are created to provide the plotting space.
+
+\begin{verbatim}
+fig, ax = plt.subplots()
+\end{verbatim}
+
+\subsection*{Plot Data}
+Use Matplotlib functions such as \texttt{ax.plot()} and \texttt{ax.scatter()} to create the desired plot.
+
+\begin{verbatim}
+self.canvas.axes.plot([left_neighbor[0], r[0]], [left_neighbor[1], r[1]], '-', color='blue')
+\end{verbatim}
+
+\subsection*{Canvas Integration}
+Integrate the Matplotlib figure into the PyQt5 application using \texttt{FigureCanvasQTAgg}.
+
+\begin{verbatim}
+from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg as FigureCanvas
+
+class MplCanvas(FigureCanvas):
+    def __init__(self, parent=None, width=5, height=4, dpi=100):
+        self.fig, self.axes = plt.subplots(figsize=(width, height), dpi=dpi)
+        super(MplCanvas, self).__init__(self.fig)
+\end{verbatim}
+
+
+\section*{Handling Different Plot Types}
+
+The provided \texttt{Debug} class is designed for visual debugging of robot simulations, incorporating various types of plots. This document provides a detailed breakdown of how different plot types are handled in the class.
+
+\subsection*{Circle Plot}
+
+\textbf{Purpose:} Visualize a global section of a circle, such as the smallest enclosing circle around a group of robots.
+
+\textbf{Function:} \texttt{get\_circle\_plot}
+
+\textbf{Implementation:}
+\begin{itemize}
+    \item Checks if the circle plot checkbox is checked.
+    \item Calls \texttt{get\_smallest\_enclosing\_circle} to find the smallest circle enclosing all robots.
+    \item Uses \texttt{plt.Circle} to draw the circle on the plot.
+    \item Ensures the aspect ratio is set to 'equal' for a proper circular view.
+\end{itemize}
+
+\subsection*{Chain Plot}
+
+\textbf{Purpose:} Visualize connections between robots in a chain format.
+
+\textbf{Function:} \texttt{get\_chain\_plot}
+
+\textbf{Implementation:}
+\begin{itemize}
+    \item Checks if the chain plot checkbox is checked.
+    \item Retrieves robot positions from \texttt{get\_data\_args}.
+    \item Finds the nearest left and right neighbors for each robot.
+    \item Plots lines connecting each robot to its neighbors using \texttt{ax.plot}.
+\end{itemize}
+
+\subsection*{Viewing Range Plot}
+
+\textbf{Purpose:} Visualize the viewing range of robots as circles around each robot.
+
+\textbf{Function:} \texttt{get\_range\_plot}
+
+\textbf{Implementation:}
+\begin{itemize}
+    \item Checks if the viewing range plot checkbox is checked.
+    \item Retrieves the viewing range from the robot model.
+    \item For each robot, adds a circle representing its viewing range using \texttt{plt.Circle}.
+    \item Ensures the aspect ratio is set to 'equal' for a proper circular view.
+\end{itemize}
+
+\subsection*{Smallest Enclosing Circle}
+
+\textbf{Purpose:} Compute and plot the smallest circle that encloses a set of points (robots).
+
+\textbf{Function:} \texttt{get\_smallest\_enclosing\_circle\_plot}
+
+\textbf{Implementation:}
+\begin{itemize}
+    \item Checks if the smallest enclosing circle plot checkbox is checked.
+    \item Retrieves robot positions and calculates the smallest enclosing circle using \texttt{util.smallest\_enclosing\_circle}.
+    \item Draws the circle and connects it to the corresponding robot using \texttt{plt.Circle} and \texttt{ax.plot}.
+\end{itemize}
+
+\subsection*{Closed Chain Plot}
+
+\textbf{Purpose:} Visualize connections between robots in a closed chain format, ensuring the start and end points are connected.
+
+\textbf{Function:} \texttt{get\_closed\_chain\_plot}
+
+\textbf{Implementation:}
+\begin{itemize}
+    \item Checks if the closed chain plot checkbox is checked.
+    \item Retrieves robot positions and calculates neighbors in a circular manner.
+    \item Plots lines connecting each robot to its neighbors using \texttt{ax.plot}.
+\end{itemize}
+
+
+\subsection*{Debug Initialization and Plot Setting}
+
+\textbf{Function:} \texttt{\_\_init\_\_} and \texttt{set\_debug\_plot}
+
+\textbf{Implementation:}
+\begin{itemize}
+    \item Initializes the class with relevant attributes.
+    \item Sets the appropriate plot based on the value of \texttt{self.debug\_plot}.
+\end{itemize}
+
+\subsection*{Plot Reset and Update}
+
+\textbf{Function:} \texttt{get\_debug}
+
+\textbf{Implementation:}
+\begin{itemize}
+    \item Resets the current plot and updates it based on the selected checkboxes.
+    \item Calls respective plot functions (\texttt{get\_range\_plot}, \texttt{get\_circle\_plot}, etc.) based on the selected options.
+\end{itemize}
+
+The \texttt{Debug} class in the code leverages PyQt5 and Matplotlib to provide visual debugging tools for robot simulations. Each plot type is designed to handle specific visualization tasks, ensuring that the robot's positions, connections, and viewing ranges can be effectively monitored and analyzed. By using checkboxes, the class dynamically updates the plot based on the user's selections, providing a flexible and interactive debugging experience.
+
+\section*{Plotting Debug in the algorithm}
+
+There are two different approaches to implement debug plots let's take example of the robot chain formation algorithm:
+
+\subsection*{Method 1}
+
+The \texttt{chain\_plot} method recursively generates coordinates for plotting a chain of robots. Here’s a step-by-step breakdown:
+
+\begin{enumerate}
+    \item \textbf{Depth Check:}
+    \begin{verbatim}
+if depth > max_depth:
+    return []  # To prevent infinite recursion
+    \end{verbatim}
+    This prevents the recursion from exceeding a certain depth, which avoids potential infinite loops.
+
+    \item \textbf{Neighbor Retrieval:}
+    \begin{verbatim}
+left_neighbor = self.get_left_neighbor()
+right_neighbor = self.get_right_neighbor()
+    \end{verbatim}
+    It retrieves the left and right neighbors of the current robot.
+
+    \item \textbf{Single Robot Case:}
+    \begin{verbatim}
+if left_neighbor is None and right_neighbor is None:
+    return self.get_plot_coordinates(self.position) + ["or"]
+    \end{verbatim}
+    If there are no neighbors, it returns the coordinates of the robot's position marked with a red circle (\texttt{"or"}).
+
+    \item \textbf{Chain Plot Initialization:}
+    \begin{verbatim}
+chain_plot = []
+    \end{verbatim}
+
+    \item \textbf{First Robot in the Chain:}
+    \begin{verbatim}
+if left_neighbor is None:
+    chain_plot += self.get_plot_coordinates(self.position, 
+    right_neighbor.position) + ["-b"]
+    chain_plot += right_neighbor.chain_plot(depth + 1, 
+    max_depth)
+    return chain_plot
+    \end{verbatim}
+    If there is no left neighbor, it plots a line to the right neighbor and recursively calls \texttt{chain\_plot} on the right neighbor.
+
+    \item \textbf{Last Robot in the Chain:}
+    \begin{verbatim}
+if right_neighbor is None:
+    chain_plot += self.get_plot_coordinates(self.position, 
+    left_neighbor.position) + ["-b"]
+    chain_plot += left_neighbor.chain_plot(depth + 1,
+    max_depth)
+    return chain_plot
+    \end{verbatim}
+    If there is no right neighbor, it plots a line to the left neighbor and recursively calls \texttt{chain\_plot} on the left neighbor.
+
+    \item \textbf{Middle Robot in the Chain:}
+    \begin{verbatim}
+chain_plot += self.get_plot_coordinates(self.position, 
+left_neighbor.position) + ["-b"]
+chain_plot += self.get_plot_coordinates(self.position, 
+right_neighbor.position) + ["-b"]
+    \end{verbatim}
+    If there are both neighbors, it plots lines to both the left and right neighbors.
+\end{enumerate}
+
+\subsection*{\texttt{next\_pos} Method}
+
+The \texttt{next\_pos} method generates coordinates for plotting the next position of a robot. Here’s the breakdown:
+
+\begin{enumerate}
+    \item \textbf{Compute Next Position:}
+    \begin{verbatim}
+n_pos = self.look_compute()
+if n_pos is None:
+    n_pos = self.position
+    \end{verbatim}
+    It computes the next position using \texttt{look\_compute}. If no next position is computed, it defaults to the current position.
+
+    \item \textbf{Return Coordinates:}
+    \begin{verbatim}
+return self.get_plot_coordinates(self.position, n_pos) + ["-r"]
+    \end{verbatim}
+    It returns the coordinates from the current position to the next position, marked with a red line (\texttt{"-r"}).
+\end{enumerate}
+
+\section*{Method 2}
+
+The \texttt{get\_debug\_plot} method generates a debug plot for a robot in a chain formation. It extends the functionality of a superclass method and adds specific behavior for displaying the positions and connections of robots in the chain based on the debug level. Below is a detailed breakdown of the method's functionality.
+
+\begin{verbatim}
+def get_debug_plot(self, level):
+    if level <= 1:
+        return super(ChainFormationRobot, self).get_debug_plot(level)
+
+    left_neighbor = self.get_left_neighbor()
+    right_neighbor = self.get_right_neighbor()
+
+    if left_neighbor is None and right_neighbor is None:
+        # single robot, display its position only
+        return self.get_plot_coordinates(self.position) + ["or"]
+
+    if left_neighbor is None:
+        # the first robot in the chain, display a line to the right neighbor
+        chain_plot = self.get_plot_coordinates(self.position, 
+        right_neighbor.position) + ["-b"]
+        #chain_plot += right_neighbor.get_debug_plot(1)
+        return chain_plot
+
+    if right_neighbor is None:
+        # the last robot in the chain, display a line to the left neighbor
+        chain_plot = self.get_plot_coordinates(self.position, 
+        left_neighbor.position) + ["-b"]
+        #chain_plot += left_neighbor.get_debug_plot(1)
+        return chain_plot
+
+    # display a line to both neighbors
+    chain_plot = self.get_plot_coordinates(self.position, 
+    left_neighbor.position) + ["-b"]
+    chain_plot += self.get_plot_coordinates(self.position, 
+    right_neighbor.position) + ["-b"]
+    #chain_plot += left_neighbor.get_debug_plot(1)
+    #chain_plot += right_neighbor.get_debug_plot(1)
+
+    if level > 2:
+        # recursively display debug plot for left and right neighbors
+        chain_plot += left_neighbor.get_debug_plot(level - 1)
+        chain_plot += right_neighbor.get_debug_plot(level - 1)
+
+    return chain_plot
+\end{verbatim}
+
+\section*{Method Breakdown}
+
+\begin{enumerate}
+    \item \textbf{Level Check}:
+    \begin{verbatim}
+if level <= 1:
+    return super(ChainFormationRobot, self).get_debug_plot(level)
+    \end{verbatim}
+    If the debug level is 1 or lower, it calls the superclass's \texttt{get\_debug\_plot} method and returns its result.
+
+    \item \textbf{Neighbor Retrieval}:
+    \begin{verbatim}
+left_neighbor = self.get_left_neighbor()
+right_neighbor = self.get_right_neighbor()
+    \end{verbatim}
+    It retrieves the left and right neighbors of the current robot.
+
+    \item \textbf{Single Robot Case}:
+    \begin{verbatim}
+if left_neighbor is None and right_neighbor is None:
+    return self.get_plot_coordinates(self.position) + ["or"]
+    \end{verbatim}
+    If there are no neighbors, it returns the coordinates of the robot's position marked with a red circle (\texttt{"or"}).
+
+    \item \textbf{First Robot in the Chain}:
+    \begin{verbatim}
+if left_neighbor is None:
+    chain_plot = self.get_plot_coordinates(self.position, 
+    right_neighbor.position) + ["-b"]
+    #chain_plot += right_neighbor.get_debug_plot(1)
+    return chain_plot
+    \end{verbatim}
+    If there is no left neighbor, it plots a line to the right neighbor. The commented-out line would include the right neighbor's debug plot with level 1.
+
+    \item \textbf{Last Robot in the Chain}:
+    \begin{verbatim}
+if right_neighbor is None:
+    chain_plot = self.get_plot_coordinates(self.position, 
+    left_neighbor.position) + ["-b"]
+    #chain_plot += left_neighbor.get_debug_plot(1)
+    return chain_plot
+    \end{verbatim}
+    If there is no right neighbor, it plots a line to the left neighbor. The commented-out line would include the left neighbor's debug plot with level 1.
+
+    \item \textbf{Middle Robot in the Chain}:
+    \begin{verbatim}
+chain_plot = self.get_plot_coordinates(self.position, 
+left_neighbor.position) + ["-b"]
+chain_plot += self.get_plot_coordinates(self.position, 
+right_neighbor.position) + ["-b"]
+#chain_plot += left_neighbor.get_debug_plot(1)
+#chain_plot += right_neighbor.get_debug_plot(1)
+    \end{verbatim}
+    If there are both neighbors, it plots lines to both the left and right neighbors. The commented-out lines would include the left and right neighbors' debug plots with level 1.
+
+    \item \textbf{Recursive Debug Plot for Higher Levels}:
+    \begin{verbatim}
+if level > 2:
+    chain_plot += left_neighbor.get_debug_plot(level - 1)
+    chain_plot += right_neighbor.get_debug_plot(level - 1)
+    \end{verbatim}
+    If the debug level is greater than 2, it recursively calls \texttt{get\_debug\_plot} on both neighbors with the level decreased by 1.
+
+\end{enumerate}
+
+\begin{itemize}
+    \item \textbf{Level Check}: The method calls the superclass's \texttt{get\_debug\_plot} method if the debug level is 1 or lower.
+    \item \textbf{Neighbor Retrieval}: It retrieves the left and right neighbors of the current robot.
+    \item \textbf{Single Robot Case}: If there are no neighbors, it returns the robot's position marked with a red circle.
+    \item \textbf{First Robot in the Chain}: If there is no left neighbor, it plots a line to the right neighbor.
+    \item \textbf{Last Robot in the Chain}: If there is no right neighbor, it plots a line to the left neighbor.
+    \item \textbf{Middle Robot in the Chain}: If there are both neighbors, it plots lines to both the left and right neighbors.
+    \item \textbf{Recursive Debug Plot for Higher Levels}: For debug levels greater than 2, it recursively calls \texttt{get\_debug\_plot} on both neighbors with the level decreased by 1.
+\end{itemize}
+
+
+\section*{\texttt{Visualizer} Class Instantiation}
+
+The \texttt{Visualizer} class is instantiated with specific parameters to control the visualization of the robot swarm’s behavior:
+
+\begin{enumerate}
+    \item \textbf{Initialization:}
+    \begin{verbatim}
+vis = Visualizer(
+    swarm=s,
+    time_offset=100,
+    plot_debug=['next pos'],
+    available_plots=['chain plot', 'next pos'],
+    debug_ids=None,
+    dynamic=False,
+    xlimit=(-2, 7),
+    ylimit=(-2, 7),
+)
+    \end{verbatim}
+    \begin{itemize}
+        \item \texttt{swarm}: The swarm of robots to be visualized.
+        \item \texttt{time\_offset}: Time offset for the visualization.
+        \item \texttt{plot\_debug}: List of debug plots to be generated, in this case, \texttt{['next pos']}.
+        \item \texttt{available\_plots}: List of available plots, \texttt{['chain plot', 'next pos']}.
+        \item \texttt{debug\_ids}: IDs of specific robots to debug (None means all robots).
+        \item \texttt{dynamic}: Whether the plot is dynamic or static.
+        \item \texttt{xlimit} and \texttt{ylimit}: Limits for the plot axes.
+    \end{itemize}
+
+    \item \textbf{Algorithm Name:}
+    \begin{verbatim}
+vis.algo_name = "Chain formation"
+    \end{verbatim}
+\end{enumerate}
+
+\begin{itemize}
+    \item \textbf{\texttt{chain\_plot} Method}: Recursively generates coordinates for plotting a chain of robots, handling cases where the robot is the first, last, or in the middle of the chain.
+    \item \textbf{\texttt{next\_pos} Method}: Generates coordinates for plotting the robot's current and next positions.
+    \item \textbf{\texttt{Visualizer} Class}: Configures and instantiates a visualizer for the robot swarm, focusing on the \texttt{next\_pos} plot.
+\end{itemize}
+
+\section*{Debug Plot Suggestions}
+To debug the plotting functions, you might:
+\begin{enumerate}
+    \item \textbf{Plot Individual Steps}: Verify the coordinates generated at each step by plotting them.
+    \item \textbf{Check Neighbor Retrieval}: Ensure that \texttt{get\_left\_neighbor} and \texttt{get\_right\_neighbor} return correct values.
+    \item \textbf{Verify Recursion}: Check that the recursion depth does not exceed \texttt{max\_depth}.
+\end{enumerate}
+
+If you provide more details or specific issues you're facing, I can offer more targeted advice.
+
+
+
+\end{document}
+

@@ -1,0 +1,385 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{amsmath}
+\geometry{a4paper, margin=1in}
+
+\title{\textbf{User Guide for Swarm Simulator}}
+\author{Rajesh Doddegowda}
+\date{\today} % Sets the date
+
+\begin{document}
+
+\maketitle
+
+
+Swarm simulators are sophisticated tools designed to replicate and analyze the collective behavior of multiple autonomous agents, often referred to as a ``swarm". These agents, which can represent robots, animals, or any entities capable of collective behavior, operate under a set of rules that govern their interactions. The purpose of a swarm simulator is to observe how individual actions lead to emergent group behavior, allowing researchers and developers to explore various scenarios and applications ranging from robotics to natural phenomena. By utilizing a swarm simulator, one can experiment with algorithms for coordination, collision avoidance, and area coverage, gaining insights into the complexities of decentralized systems and collective intelligence.
+
+The robot simulator features six key areas, referred to as ``tabs": Run, Configuration, Robot Properties, Debug, Demo, and Comparison. A thorough guide to these tabs is provided to make the simulator user-friendly and maximize its potential. Each tab has been carefully crafted to fulfill a distinct function, and they are equipped with an array of detailed options to improve both the user's interaction with the simulator and their comprehension of its operations. Let's dive into a straightforward and enjoyable simulation experience.
+
+
+\section*{A User Guide: Run Tab}
+
+
+This Run tab shown in the Figure, \ref{fig:run-tab} is crafted to help you navigate and utilize our simulation tool with ease. Whether you're looking to closely inspect the details by zooming in, add new elements, or control the flow of the simulation, our intuitive interface is designed to provide a seamless experience. You'll learn how to adjust your view, introduce and remove robots, and manage the simulation steps and progression. The guide lays out each feature clearly, ensuring you can fully engage with and understand the dynamics of our algorithms.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_run.png} % Adjust the width to the linewidth
+    \caption{Run Tab in the Swarm Simulator}
+    \label{fig:run-tab} % Ensure the label is unique and meaningful
+\end{figure}
+
+\subsection*{Zooming and Panning:}
+\begin{itemize}
+    \item If you need to zoom in for a closer look, scroll up with your mouse wheel. To zoom out, scroll down.
+    \item To move the view of the canvas, click the right mouse button and drag in any direction you wish to pan.
+    \item To reset the view of the canvas to its default setting, simply click the \textbf{Fit Screen} button.
+    \item The canvas features an interactive annotation tool; when you hover the mouse over a robot, it conveniently displays the robot's X and Y coordinates.
+\end{itemize}
+
+\subsection*{Adding and Removing Robots:}
+\begin{itemize}
+    \item To add a robot, simply click anywhere on the canvas with the left mouse button.
+    \item To remove a robot that you have added, place the cursor over the robot and double-click the right mouse button. Note that you cannot delete the robots that are part of the default simulation setup; this only works for robots you have added.
+\end{itemize}
+
+\subsection*{Running the Simulation:}
+\begin{itemize}
+    \item The \textbf{Run} tab displays the title of the algorithm being used, followed by \textit{t} which represents the current timestep, and \textit{n} which indicates the number of robots.
+    \item To start the algorithm, click the \textbf{Run} button for forward execution or \textbf{Run Backwards} for reverse.
+    \item To halt the algorithm at any point, press the \textbf{Pause} button.
+    \item For step-by-step observation, use \textbf{Step Forward} to advance by one timestep, or \textbf{Step Backward} to go back one timestep.
+    \item To move to a specific point in the simulation, enter the desired timestep number (like 8 or 10) in the \textit{Jump to specific timestep} field and click \textbf{Jump to timestep}.
+\end{itemize}
+
+\section*{A User Guide: Configuration Tab}
+
+The Configuration tab as shown in Figure, \ref{fig:config-tab} is a crucial component of the robot simulator that provides users with the ability to tailor the simulation space to their specific needs. This tab houses essential tools that facilitate the customization of the simulation environment, ensuring a more efficient and precise setup. It includes a user-friendly grid activation feature for precise placement of robots, axis scaling for adjusting the view, and import/export options for managing robot configurations. Whether it's about positioning robots accurately, scaling the canvas to suit the simulation's scope, or saving and loading configurations, the Configuration tab streamlines these processes with its intuitive design.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_config.png} % Adjust the width to the linewidth
+    \caption{Configuration Tab in the Swarm Simulator}
+    \label{fig:config-tab} % Ensure the label is unique and meaningful
+\end{figure}
+
+The Configuration tab in the robot simulator includes several tools for customizing the simulation:
+
+\begin{itemize}
+    \item \textbf{Grid On/Off:} A toggle switch that activates a grid overlay on the canvas. With the grid enabled, robots can be positioned precisely by clicking on integer coordinates.
+    
+    \item \textbf{Axis Scaling:} This feature allows for the manual scaling of the canvas axes. Users can set the minimum and maximum values up to 10 and apply changes with the \textbf{Adjust} button.
+    
+    \item \textbf{Import/Export Configuration:}
+    \begin{itemize}
+        \item The \textbf{Import} button is used to load a predefined robot position configuration into the simulation in current timestep.
+        \item The \textbf{Export} button displays a list of the current robot positions within the simulation in current timestep.
+        \item \textbf{Export to Image} saves a snapshot of the current canvas in various file formats such as PNG, JPG, JPEG, or PDF.
+    \end{itemize}
+\end{itemize}
+
+These options enhance user interaction with the simulation, offering precise control over the simulation environment and robot configurations.
+
+\section*{A User Guide: Robot Properties Tab}
+
+The Robot Properties tab is an integral feature of the robot simulator, providing users with detailed control and interaction with individual robot parameters. Activated by a simple toggle, this interactive tab is divided into two key areas: Position Tracking and Selection, and Detailed Robot Properties.
+
+\subsection*{Position Tracking and Selection}
+
+Users have the ability to monitor and record the positions of select robots within the simulation. This functionality is critical for tracking robot movement and understanding their behavior within the swarm. To add a robot to the list, one simply needs to hover the cursor over the robot and right-click, prompting the simulator to log its current coordinates.
+
+\subsection*{Detailed Robot Properties}
+
+The tab also offers a detailed breakdown of each selected robot's properties, which include:
+
+\begin{itemize}
+    \item \textbf{Robot Position:} The current coordinates of the robot within the simulation space.
+    \item \textbf{Next Position:} The predicted subsequent location of the robot, determined by the simulation's rules.
+    \item \textbf{Left Neighbor:} The position of the closest robot to the left, indicating the robot's spatial context within the group.
+    \item \textbf{Right Neighbor:} This property identifies the nearest robot on the right.
+    \item \textbf{Left Most Neighbor:} The furthest robot on the left within the robot's range.
+    \item \textbf{Right Most Neighbor:} The furthest robot on the right, similarly to the left most neighbor.
+\end{itemize}
+
+These details are vital for users to perform focused observations and to tweak the simulation for desired outcomes.
+
+\subsection*{Focused Debugging}
+
+A notable feature of the Robot Properties tab is how it seamlessly integrates with the simulator's debugging functions. By activating this tab and selecting robots, select the debug in the debug tab will display only the selected robots plots. This allows for an in-depth and distraction-free debugging experience, enhancing the overall utility and analysis within the simulation as shown in the Figure, \ref{fig:rob-tab}.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_rob.png} % Adjust the width to the linewidth
+    \caption{Robot Properties Tab in the Swarm Simulator}
+    \label{fig:rob-tab} % Ensure the label is unique and meaningful
+\end{figure}
+
+With its user-friendly interface and robust set of features, the Robot Properties tab enriches the user experience by offering detailed control over the simulation. It is an invaluable tool for a wide array of uses, from educational demonstrations to complex robotics research.
+
+\section*{A User Guide: Debug Tab}
+
+The Debug tab serves as a versatile and dynamic tool within the robot simulator, enabling users to visualize debugging plots that are based on the positions of the robots. This functionality is distinct from the \texttt{get\_debug()} method typically used within specific algorithms. While the \texttt{get\_debug()} method is limited to providing debug information for a particular algorithm, the Debug tab's plots are used in any algorithms to simulate and can be utilized across various algorithmic contexts.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_debug.png} % Adjust the width to the linewidth
+    \caption{Debug Tab in the Swarm Simulator}
+    \label{fig:debug-tab} % Ensure the label is unique and meaningful
+\end{figure}
+
+To use the Debug tab, one simply needs to check or uncheck the corresponding checkboxes to select or deselect the desired plots. This intuitive interface allows for seamless toggling between different visual debugging aids, making it straightforward for users to adapt the display to their current needs.
+
+One of the key features of the Debug tab is the ability to activate multiple plots simultaneously. This multi-plot capacity is particularly beneficial when users wish to compare and contrast different aspects of robot behavior or when they need to observe the interaction effects between different variables or conditions within the simulation.
+
+Furthermore, using the Robot Properties tab, the Debug tab can be utilized to generate plots for specifically selected robots. This selective plotting is invaluable for in-depth analysis, as it allows users to focus on the behavior of individual robots or a subset of the swarm without the potential clutter or distraction of the full group's data. By isolating the debug plots to selected robots, users can conduct meticulous observations and gain insights into the intricate dynamics that govern robot behavior.
+
+To enhance the functionality of debug plots within the simulation environment, one can integrate a predefined template into the \texttt{get\_checkbox()} function in the \texttt{swarm\_interface.py} script as shown in the Figure, \ref{fig:checkbox_temp}. This integration will facilitate the addition of a new checkbox in the simulator's debug panel. The inclusion of this checkbox allows for the generation of customized debug plots, tailored to the user's specific requirements for analysis and troubleshooting.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/checkbox_temp.png} % Adjust the width to the linewidth
+    \caption{Template to add checkbox}
+    \label{fig:checkbox_temp} % Ensure the label is unique and meaningful
+\end{figure}
+
+Ensure that the variable \textit{i} in the template \ref{fig:checkbox_temp} is replaced with the appropriate integer value corresponding to the desired position in the grid layout.
+
+Continuing from the previous step, assign a unique name to each checkbox by adding entries to the label list within the \texttt{get\_checkbox()} method. This labeling allows for easy identification and reference of each checkbox in the method.
+
+Changes have been implemented in the \textbf{debug.py} file, specifically within the \textbf{set\_debug\_plot()} and \textbf{get\_debug()} methods. These updates enable the addition of debug plots that utilize the positions of the robots, with the modifications visible in the same file.
+
+\section*{A User Guide: Demo Tab}
+
+The Demo tab in the robot simulator is an interactive component designed for executing demonstrations. This tab is activated by toggling the 'Enable Demo' switch to the on position.
+
+\subsection*{Run All Button}
+
+At the heart of the Demo tab is the \textbf{Run All} button. Engaging this button selects all algorithms in the list and commences their execution in sequence. This feature is pivotal for showcasing the simulator's range, allowing users to observe a variety of algorithm behaviors in a streamlined manner.
+
+\subsection*{Run Button}
+
+Complementing the \textbf{RunAll} feature, the \textbf{Run} button is tailored for executing a single, selected algorithm. This provides a targeted approach, enabling users to focus their demonstration on a particular algorithm of interest.
+
+\subsection*{Integration with Debug Tab}
+
+Accessibility to the Debug tab during a demo allows for on-the-fly plot generation, matching the algorithm in execution. This grants users insight into the algorithm's operation at each step.
+
+\subsection*{Step Controls}
+
+The \textbf{Step Bwd} (Step Backward) and \textbf{Step Fwd} (Step Forward) buttons offer precise control over the demonstration's pacing, allowing users to navigate through the algorithm's execution one step at a time.
+
+\subsection*{Algorithm Navigation}
+
+The \textbf{Prev} (Previous) and \textbf{Next} buttons on the Demo tab enable swift navigation between algorithms, facilitating a smooth transition in multi-algorithm demonstrations.
+
+The Demo tab is a crucial aspect of the robot simulator, providing an intuitive interface for users to demonstrate and scrutinize the intricate functionalities of various algorithms. It is an indispensable tool for education, development, and research in robotic simulations.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_demo.png} % Adjust the width to the linewidth
+    \caption{Demo Tab in the Swarm Simulator}
+    \label{fig:demo-tab} % Ensure the label is unique and meaningful
+\end{figure}
+
+\section*{A User Guide: Comparison Tab}
+To begin the comparison of algorithms, activate the comparison feature by enabling the "Enable Compare" switch located at the top of the Compare tab.
+
+\subsection*{Algorithm Selection}
+Navigate through the list of algorithms in the scrollable area. Click the checkbox next to an algorithm's name to select it for comparison. Note that only one algorithm can be selected at any given time to ensure a focused comparison with the primary visualizer.
+
+\subsection*{Execution Controls}
+Control the execution of the selected algorithm using the "Run" and "Backward" buttons. These controls allow you to start the simulation and, if necessary, reverse it to analyze the algorithm's behavior over time or under different conditions.
+
+\subsection*{Comparative Analysis}
+The Secondary Visualizer presents the real-time simulation of the selected algorithm, enabling a direct comparison with the primary visualizer. Analyze the efficiency, execution time, pattern formation, and resource utilization of the algorithm during the simulation.
+
+\subsection*{Key Observables}
+During the simulation, concentrate on several performance indicators:
+\begin{itemize}
+  \item \textbf{Efficiency:} Compare how the algorithm's solution speed matches up against the primary algorithm.
+  \item \textbf{Execution Time:} Note the execution time and compare it with that of the primary algorithm.
+  \item \textbf{Pattern Formation:} Observe the patterns formed by the algorithm and how they differ from those in the primary visualizer.
+  \item \textbf{Resource Utilization:} Evaluate the algorithm's resource usage in comparison to the primary algorithm.
+\end{itemize}
+
+\subsection*{In-depth Analysis}
+For a thorough analysis, adjust the time (t) and number (n) controls to see how the algorithm's performance scales with various input sizes or conditions.
+
+\subsection*{Finalizing Comparison}
+Once the comparison is complete, deselect the current algorithm or choose another for comparison by toggling the corresponding checkbox.
+
+\subsection*{Returning to Standard View}
+After concluding your comparisons, disable the "Enable Compare" switch to return to the standard view of the simulation environment.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_compare.png} % Adjust the width to the linewidth
+    \caption{Compare Tab in the Swarm Simulator}
+    \label{fig:fig_compare} % Ensure the label is unique and meaningful
+\end{figure}
+
+\section*{User Manual for Manual Execution Template}
+The manual execution template is designed for the customization and simulation of swarm robotics algorithms, enabling users to define robot model parameters, initial coordinates, robot behaviors, and visualize the swarm's execution for debugging and optimization purposes.
+
+\subsection*{Setting up the Robot Model}
+At the beginning of the script, instantiate the \texttt{RobotModel} class to define the basic properties of your robot model such as \texttt{viewing\_range}, \texttt{dimensions}, and \texttt{time\_model}. To change the default parameters, provide values to the respective arguments.
+
+The \texttt{Robotmodel} class allows for the definition of the robot swarm parameters. These can be customized or set to \texttt{None} for defaults:
+
+\begin{verbatim}
+robotmodel_to_update = Robotmodel(
+    viewing_range=None,  
+    dimensions=None,  
+    viewing_range_type=None, 
+    time_model=None,  
+    grid=None,  
+    debug=None,  
+    luminous=None,  
+    initial_light=None, 
+    limit_circle_size=None, 
+)
+\end{verbatim}
+
+\subsection*{Defining Swarm Coordinates}
+Use the \texttt{rand\_coordinates} and \texttt{rectangle\_coordinates} variables to generate starting positions for the robots. Adjust parameters to set the swarm size and shape according to your simulation needs.
+
+Initial robot positions are set using swarm coordinates functions for generating random coordinates or predefined shapes given below:
+
+\begin{verbatim}
+rand_coordinates = util.SwarmCoordinates.random_swarm_not_connected(3,3,20)
+rectangle_coordinates = util.SwarmCoordinates.rectangle_swarm_empty_middle(10, 10)
+\end{verbatim}
+
+\subsection*{Initializing the Swarm}
+Instantiate the \texttt{Swarm} class with important parameters:
+\begin{itemize}
+  \item \texttt{robot\_coordinates}: Defines initial positions of the robots.
+  \item \texttt{RobotClass}: Specifies the class of the robot, determining each robot's behavior in the swarm.
+  \item \texttt{rm}: Passes the robot model defined earlier to set properties of each robot in the swarm.
+\end{itemize}
+Parameters such as \texttt{robot\_lights}, \texttt{optimize}, \texttt{abort\_when\_execution\_finished}, and \texttt{max\_iterations} control the lighting, optimization, execution abortion, and the maximum number of iterations, respectively.
+
+The \texttt{Swarm} class is instantiated with coordinates, robot behavior classes, and other parameters like robot lights and optimization flags given below:
+
+\begin{verbatim}
+s = Swarm(
+    robot_coordinates=rand_coordinates,
+    RobotClass=MoveNorthRobot,
+    rm=robotmodel_to_update,
+    robot_lights=None, 
+    optimize=True, 
+    abort_when_execution_finished=True, 
+    max_iterations=np.inf
+)
+\end{verbatim}
+
+\subsection*{Creating a Script for Visualization}
+The \texttt{script\_dict} is a Python dictionary defining specific debugging levels at different time steps, allowing granular control over the debugging output. The \texttt{ScriptedVisualizer} class takes the \texttt{script\_dict} and the \texttt{Swarm} instance to create a visual simulation. Adjust parameters like \texttt{time\_offset}, \texttt{debug\_level}, \texttt{debug\_ids}, \texttt{dynamic}, \texttt{xlimit}, and \texttt{ylimit} to configure visualization settings.
+
+A script is used with the \texttt{ScriptedVisualizer} to control the debugging levels for visualization:
+
+\begin{verbatim}
+script_dict=dict()
+script_dict[0] = [([1,2], 2), ([2], 3)]
+script_dict[1] = [([1,2], 0), ([2], 3)]
+script_dict[3] = [([1,2], 0), ([2], 3)]
+
+vis = ScriptedVisualizer(
+    script_dict=script_dict,
+    swarm=s,
+    time_offset=100,
+    debug_level=0,
+    debug_ids=None,
+    dynamic=False,
+    xlimit=(0, 10),
+    ylimit=(0, 5)
+)
+vis.algo_name = "Name of the Algorithm"
+\end{verbatim}
+
+\subsection*{Adding a Secondary Visualizer to the Swarm Robotics Simulator}
+
+This manual provides step-by-step instructions for integrating a secondary visualizer into the swarm robotics simulator. The secondary visualizer allows users to compare different algorithms or robot behaviors simultaneously, offering a powerful tool for analysis and optimization.
+
+To add a secondary visualizer, first, create a secondary swarm that differs from the primary one in some aspects, such as the robot behavior class. Use the same or modified coordinates for the robots as needed.
+
+\begin{verbatim}
+secondary_swarm = Swarm(robot_coordinates=rand_coordinates, RobotClass=MoveSouthRobot)
+\end{verbatim}
+
+Instantiate the secondary visualizer by providing it with the necessary configurations, including the debugging script, the newly created secondary swarm, and any visual preferences such as time offset and axis limits.
+
+\begin{verbatim}
+sec_vis = Second_Visualizer(
+    script_dict=script_dict,
+    swarm=secondary_swarm,  # Note the change to secondary_swarm here
+    time_offset=100,
+    debug_level=0,
+    dynamic=False,
+    xlimit=(0, 10),
+    ylimit=(0, 5)
+)
+sec_vis.algo_name = "Name of the Second Algorithm"
+\end{verbatim}
+
+\subsection*{Running the Simulation}
+To run the simulation, execute the script in an environment where PyQt5 is installed. Save the code in a file named \texttt{manual\_execution.py} within the \texttt{/demo/} directory, adjust parameters as desired, and run the script using a Python interpreter.
+
+The simulation is run using the \texttt{RobotSimulator} class which takes the visualizer as a parameter:
+
+\begin{verbatim}
+if __name__ == '__main__':
+    app = QApplication(sys.argv)
+    form = RobotSimulator(visualizer=vis, secondary_visualizer=sec_vis, 
+    debug_plot='circle plot')
+    form.show()
+    sys.exit(app.exec_())
+\end{verbatim}
+
+\textbf{Primary and Secondary Visualizers:} The interface includes options for both a primary visualizer and a secondary visualizer, allowing for simultaneous comparison of different robot behaviors or algorithms.
+
+\textbf{Debug Plot Options:} The simulator comes equipped with several debug plot options for dynamic visualization, including:
+
+\begin{itemize}
+    \item \textbf{Circle Plot:} Visualizes a global circle encompassing the swarm.
+    \item \textbf{Chain Plot:} Displays a chain formation of the robots.
+    \item \textbf{Viewing Range Plot:} Shows the viewing range of each robot.
+    \item \textbf{Smallest Enclosing Circle:} Plots the smallest circle that can enclose the swarm.
+    \item \textbf{Closed Chain Plot:} Illustrates a closed chain formation by the swarm.
+\end{itemize}
+
+\subsection*{Customization and Execution Tips}
+Customize the template by adjusting \texttt{viewing\_range}, \texttt{dimensions}, and selecting an appropriate \texttt{RobotClass}. Control the plot with \texttt{debug\_level} and set visualizer bounds with \texttt{xlimit} and \texttt{ylimit}.
+
+\subsection*{Conclusion}
+This template serves as a tool for simulating and visualizing swarm robotics algorithms. Customize parameters, present in the template as \texttt{manual\_execution\_template.py} in the \texttt{/demo/} directory, adjust parameters as needed, and execute to see the simulation.
+
+\section*{Robotclass Example to Initializing the Swarm (Uniform Circular Formation)}
+
+The \texttt{UniformCircleFormationRobot} class extends the capabilities of a base \texttt{Robot} class to enable a swarm of robots to achieve and maintain a uniform circular formation. This guide outlines the key components and functionalities of the \texttt{UniformCircleFormationRobot} class, facilitating its integration and utilization in simulations using the manual execution template.
+
+\subsection*{Key Methods}
+
+\begin{itemize}
+    \item \textbf{\texttt{get\_default\_robot\_model()}}: Initializes the robot model with an infinite viewing range, ensuring all robots are considered neighbors.
+    \item \textbf{\texttt{look\_compute()}}: Calculates the robot's next position by moving towards a desired position on the circle for uniform distribution.
+    \item \textbf{\texttt{compute\_desired\_angle()}}: Determines the angle for the robot's position relative to the swarm's center to maintain uniform circular formation.
+    \item \textbf{\texttt{angle\_from\_center()}}: Computes the angle of the robot's position relative to the circle's center.
+    \item \textbf{\texttt{get\_global\_sec()}}: Retrieves or calculates the smallest enclosing circle (SEC) for the swarm, defining the formation's center and radius.
+    \item \textbf{\texttt{get\_projected\_position\_on\_global\_sec()}}: Projects the robot's position onto the global SEC, guiding it towards the circle's perimeter.
+\end{itemize}
+
+\subsection*{Debugging and Visualization}
+
+The class includes \texttt{get\_debug\_plot} methods for debugging and visualization, offering various insights into the SEC, movement decisions, and projected positions of the robots at different debug levels.
+
+\subsection*{Implementation}
+
+To employ this class in a simulation, instantiate the \texttt{Swarm} class with \texttt{UniformCircleFormationRobot} as the \texttt{RobotClass}. This configuration sets up a sophisticated simulation environment where robots autonomously navigate to form a perfect circle, showcasing complex coordinated behaviors in robotic swarms.
+
+
+\end{document}
+

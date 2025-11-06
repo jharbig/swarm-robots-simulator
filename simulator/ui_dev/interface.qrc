@@ -1,0 +1,11 @@
+<RCC>
+  <qresource prefix="Icons">
+    <file>icon/square.png</file>
+    <file>icon/pause.png</file>
+    <file>icon/play.png</file>
+    <file>icon/checkbox.png</file>
+    <file>icon/check.png</file>
+    <file>icon/off-button.png</file>
+    <file>icon/switch.png</file>
+  </qresource>
+</RCC>
